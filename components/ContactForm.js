@@ -41,16 +41,16 @@ export default function ContactForm() {
   }
 
   const fieldClass =
-    "mt-2 w-full rounded-2xl border border-brown/15 bg-ivory/80 px-4 py-3.5 text-base outline-none transition placeholder:text-brown/35 focus:border-terracotta focus:ring-2 focus:ring-terracotta/15";
+    "mt-2 w-full rounded-2xl border border-brown/15 bg-ivory px-4 py-3.5 text-base outline-none transition placeholder:text-brown/35 focus:border-[#008ed0] focus:ring-2 focus:ring-[#008ed0]/15";
 
   return (
     <div>
       <div className="mb-8 flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-terracotta">Tell us a little</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#008ed0]">Tell us a little</p>
           <h2 className="mt-2 text-3xl font-medium tracking-[-0.05em]">Apa yang sedang kamu pikirkan?</h2>
         </div>
-        <Sparkles className="mt-1 h-6 w-6 shrink-0 text-terracotta" />
+        <Sparkles className="mt-1 h-6 w-6 shrink-0 text-[#008ed0]" />
       </div>
 
       <AnimatePresence mode="wait">
@@ -62,17 +62,17 @@ export default function ContactForm() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
-            className="rounded-[1.5rem] bg-butter p-7 sm:p-9"
+            className="rounded-[1.5rem] bg-[#071832] p-7 text-ivory sm:p-9"
           >
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-terracotta text-2xl text-ivory">✓</span>
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-[#00a9e8] text-2xl text-[#071832]">✓</span>
             <h3 className="mt-6 text-2xl font-medium tracking-[-0.04em]">Pesanmu sudah sampai.</h3>
-            <p className="mt-2 leading-relaxed text-brown-soft">
+            <p className="mt-2 leading-relaxed text-ivory/75">
               Terima kasih sudah menyapa. Tim kami akan menghubungimu secepatnya.
             </p>
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="mt-6 text-sm underline decoration-brown/30 underline-offset-4 transition hover:text-terracotta"
+              className="mt-6 text-sm underline decoration-ivory/40 underline-offset-4 transition hover:text-[#54caff]"
             >
               Kirim pesan lain
             </button>
@@ -131,14 +131,14 @@ export default function ContactForm() {
               />
             </label>
             {status === "error" && (
-              <p role="alert" className="mt-4 rounded-xl bg-peach/35 px-4 py-3 text-sm text-brown">
+              <p role="alert" className="mt-4 rounded-xl bg-[#ffe9e2] px-4 py-3 text-sm text-[#6b2b1d]">
                 {errorMessage}
               </p>
             )}
             <button
               type="submit"
               disabled={status === "sending"}
-              className="group mt-6 inline-flex items-center gap-3 rounded-full bg-brown px-6 py-4 text-sm text-ivory transition duration-300 hover:-translate-y-0.5 hover:bg-terracotta disabled:cursor-wait disabled:opacity-70"
+              className="group mt-6 inline-flex items-center gap-3 rounded-full bg-[#071832] px-6 py-4 text-sm text-ivory transition duration-300 hover:-translate-y-0.5 hover:bg-[#008ed0] disabled:cursor-wait disabled:opacity-70"
             >
               {status === "sending" ? "Mengirim..." : "Kirim cerita"}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />

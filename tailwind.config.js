@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}"
@@ -8,12 +9,12 @@ module.exports = {
     extend: {
       colors: {
         ivory: "#FDFBF7",
-        peach: "#FFCBA4",
-        butter: "#FFF4CC",
-        terracotta: "#E29578",
-        brown: "#3D312B",
-        "brown-soft": "#796960",
-        sage: "#DCE6D7"
+        peach: "rgb(var(--color-peach) / <alpha-value>)",
+        butter: "rgb(var(--color-butter) / <alpha-value>)",
+        terracotta: "rgb(var(--color-terracotta) / <alpha-value>)",
+        brown: "rgb(var(--color-brown) / <alpha-value>)",
+        "brown-soft": "rgb(var(--color-brown-soft) / <alpha-value>)",
+        sage: "rgb(var(--color-sage) / <alpha-value>)"
       },
       fontFamily: {
         sans: ["var(--font-outfit)", "sans-serif"]

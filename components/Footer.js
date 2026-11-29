@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "./Icons";
+import CurrentYear from "./CurrentYear";
 
 export default function Footer() {
   return (
@@ -12,14 +13,14 @@ export default function Footer() {
             alt="CreativeTech"
             width={1038}
             height={231}
-            className="h-7 w-auto object-contain"
+            className="brand-logo h-7 w-auto object-contain"
           />
         </Link>
         <p className="text-xs text-brown-soft">Design with feeling. Technology with purpose.</p>
         <Link href="/contact" className="group inline-flex items-center gap-2 text-xs text-brown-soft transition hover:text-terracotta">
           Ada ide? Sapa kami <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
         </Link>
-        <p className="text-xs text-brown-soft">© {new Date().getFullYear()} CreativeTech</p>
+        <p className="text-xs text-brown-soft">© <CurrentYear /> CreativeTech</p>
       </div>
     </footer>
   );

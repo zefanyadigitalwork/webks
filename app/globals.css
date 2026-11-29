@@ -4,9 +4,29 @@
 
 :root {
   color-scheme: light;
-  background: #fdfbf7;
+  --page-background: 253 251 247;
+  --page-foreground: 61 49 43;
+  --color-peach: 255 203 164;
+  --color-butter: 255 244 204;
+  --color-terracotta: 226 149 120;
+  --color-brown: 61 49 43;
+  --color-brown-soft: 121 105 96;
+  --color-sage: 220 230 215;
+  background: rgb(var(--page-background));
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+html.dark {
+  color-scheme: dark;
+  --page-background: 5 12 28;
+  --page-foreground: 239 245 252;
+  --color-peach: 19 47 79;
+  --color-butter: 12 31 58;
+  --color-terracotta: 65 187 245;
+  --color-brown: 239 245 252;
+  --color-brown-soft: 177 195 216;
+  --color-sage: 14 46 68;
 }
 
 * {
@@ -19,14 +39,46 @@ html {
 
 body {
   margin: 0;
-  background: #fdfbf7;
-  color: #3d312b;
+  background: rgb(var(--page-background));
+  color: rgb(var(--page-foreground));
   font-family: var(--font-outfit), sans-serif;
 }
 
 ::selection {
-  background: #ffcba4;
-  color: #3d312b;
+  background: rgb(var(--color-terracotta));
+  color: rgb(var(--page-background));
+}
+
+.dark .bg-ivory {
+  background-color: #07152c;
+}
+
+.dark .bg-ivory\/85 {
+  background-color: rgb(7 21 44 / 0.85);
+}
+
+.dark .text-peach {
+  color: #ffcba4;
+}
+
+.dark .bg-brown {
+  background-color: #071832;
+}
+
+.dark .hover\:bg-brown:hover {
+  background-color: #0b2850;
+}
+
+.dark .hover\:bg-terracotta:hover {
+  background-color: #006da8;
+}
+
+.dark .brand-logo {
+  filter:
+    drop-shadow(1px 0 0 #fff)
+    drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 1px 0 #fff)
+    drop-shadow(0 -1px 0 #fff);
 }
 
 a,
