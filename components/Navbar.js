@@ -47,7 +47,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectOpen, setProjectOpen] = useState(false);
   const [theme, setTheme] = useState("light");
-  const isProjectActive = pathname === "/project" || pathname.startsWith("/layanan/");
+  const isProjectActive = pathname.startsWith("/project") || pathname.startsWith("/layanan/");
   const headerRef = useRef(null);
 
   useEffect(() => {
@@ -158,9 +158,19 @@ export default function Navbar() {
                 className="absolute right-0 top-full z-50 mt-4 w-[min(90vw,420px)] rounded-[1.5rem] border border-brown/10 bg-ivory p-4 shadow-soft"
               >
                 <p className="px-2 pb-3 text-xs uppercase tracking-[0.18em] text-brown-soft">
-                  Pilih layanan
+                  Layanan & proyek
                 </p>
                 <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl border border-brown/10 px-3 py-3 transition hover:border-terracotta/40 hover:bg-butter/60">
+                    <Link
+                      href="/project/it-developer"
+                      onClick={() => setProjectOpen(false)}
+                      className="block"
+                    >
+                      <span className="block text-sm font-medium text-[#008ed0]">IT Developer</span>
+                      <span className="mt-1 block text-xs text-brown-soft">Paket website</span>
+                    </Link>
+                  </div>
                   {services.map((service) => (
                     <Link
                       key={service.slug}
@@ -254,6 +264,16 @@ export default function Navbar() {
           </button>
           {projectOpen && (
             <div id="mobile-project-menu" className="mt-1 space-y-1 rounded-xl bg-butter/50 p-2">
+              <Link
+                href="/project/it-developer"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setProjectOpen(false);
+                }}
+                className="block rounded-lg px-3 py-2 text-sm font-medium text-[#008ed0] transition hover:bg-butter"
+              >
+                IT Developer
+              </Link>
               {services.map((service) => (
                 <Link
                   key={service.slug}

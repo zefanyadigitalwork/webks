@@ -111,7 +111,7 @@ export default function ContactForm() {
             <label className="mt-5 block text-sm">
               Kamu tertarik dengan...
               <select className={fieldClass} name="service" value={form.service} onChange={updateField}>
-                <option value="">Pilih yang paling dekat</option>
+                <option value="">Pilih apa yang mau dibuat!</option>
                 <option value="Brand & digital design">Brand & digital design</option>
                 <option value="Web development">Web development</option>
                 <option value="Apps & IT solutions">Apps & IT solutions</option>
